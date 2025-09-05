@@ -58,14 +58,14 @@ export class Node {
     }
     return this;
   }
-  //
+  //findMin
   findMin(){
     if(this.left)
       return this.left.findMin();
     else
       return this.data;
   }
-  //find
+  //find data
   find(data){
     if (this.data == data){
       const node = this;
@@ -78,7 +78,6 @@ export class Node {
     return null;
   }
   //inorder for Each
-  //inorder
   inOrderForEach(currentNode, callback){
     //left, callback, right
      if(!callback){
@@ -92,6 +91,7 @@ export class Node {
       this.inOrderForEach(currentNode.right, callback);
     }
   }
+  //preorder for each
   preOrderForEach(currentNode, callback){
     //callback, left, right
      if(!callback){
@@ -105,7 +105,7 @@ export class Node {
       this.inOrderForEach(currentNode.right, callback);
     }
   }
-  //postorder
+  //postorder for each
   //left, right, callback
   postOrderForEach(currentNode, callback){
     //callback, left, right
@@ -120,6 +120,42 @@ export class Node {
       callback(currentNode);
     }
   }
+  //height()
+  height(currentNode){
+    if(currentNode == null)
+      return -1;
+    let leftHeight = this.height(currentNode.left);
+    let rightHeight = this.height(currentNode.right);
+    return Math.max(leftHeight, rightHeight) + 1;
+
+  }
+  //depth()
+  depth(root, thisNode){
+    if(!root)
+      return -1;
+
+    let distance = -1;
+    if (root === thisNode ||
+    (distance = this.depth(root.left, thisNode)) >= 0 ||
+    (distance = this.depth(root.right, thisNode)) >= 0 ) 
+      {
+      return distance + 1;
+    }
+    return distance;
+
+  }
+  //isBalanced
+  isBalanced(root){
+    if (root === null)
+      return true;
+    let leftHeight = this.height(root.left);
+    let rightHeight = this.height(root.right);
+    if (Math.abs(leftHeight-rightHeight) > 1)
+      return false;
+
+    //check left and right subtrees
+    return this.isBalanced(root.left) && this.isBalanced(root.right);
+  }
   //node to string for printing
   toStr(){
     let left = '';
@@ -129,7 +165,5 @@ export class Node {
     if (this.right)
       right = this.right.data;
     return `(${left}) <- (${this.data}) -> (${right})`
-    // console.log("(", this.left, ") <- (", this.data, 
-    //   ") -> (", this.right, ")");
   }
 }
